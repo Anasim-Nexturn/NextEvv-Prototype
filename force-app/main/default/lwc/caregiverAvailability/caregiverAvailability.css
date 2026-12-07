@@ -1,0 +1,55 @@
+.table-wrap {
+    overflow-x: auto;
+}
+.name-col {
+    width: 11rem;
+}
+.day-col {
+    width: 8rem;
+}
+.hrs-col {
+    width: 6.5rem;
+    text-align: right;
+}
+.check-day {
+    background: #e3f1ff;
+}
+.cell {
+    vertical-align: top;
+    white-space: normal;
+}
+.cell-free {
+    background: #e5f6eb;
+}
+.cell-busy {
+    background: #fde8e8;
+}
+.slot {
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+.slot-clash a {
+    color: #b52d2d;
+    font-weight: 700;
+}
+.hrs-near {
+    color: #956400;
+    font-weight: 600;
+}
+.hrs-over {
+    color: #b52d2d;
+    font-weight: 700;
+}
+.hrs-note {
+    display: block;
+    font-size: 0.7rem;
+}
+.cell-warn {
+    background: #fff3d7;
+}
+.warn-note {
+    font-size: 0.7rem;
+    color: #7a4f00;
+    white-space: normal;
+    margin-top: 0.25rem;
+}

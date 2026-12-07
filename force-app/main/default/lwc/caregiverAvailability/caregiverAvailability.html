@@ -1,0 +1,119 @@
+<template>
+    <lightning-card title="Caregiver Availability" icon-name="standard:resource_capacity">
+        <lightning-button-icon slot="actions" icon-name="utility:refresh" alternative-text="Refresh"
+            title="Refresh with the latest assignments" onclick={refresh}></lightning-button-icon>
+
+        <div class="slds-p-horizontal_medium">
+            <!-- Territory and week -->
+            <div class="slds-grid slds-wrap slds-grid_vertical-align-end slds-gutters_x-small slds-m-bottom_small">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                    <lightning-combobox label="Territory" options={territoryOptions} value={territoryId}
+                        onchange={handleTerritory}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-grow-none">
+                    <lightning-button-group>
+                        <lightning-button label="◀ Previous week" onclick={previousWeek}></lightning-button>
+                        <lightning-button label="This week" onclick={thisWeek}></lightning-button>
+                        <lightning-button label="Next week ▶" onclick={nextWeek}></lightning-button>
+                    </lightning-button-group>
+                </div>
+                <div class="slds-col slds-text-heading_small slds-p-left_small">{weekLabel}</div>
+            </div>
+
+            <!-- Check a specific time -->
+            <div class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_small">
+                <div class="slds-text-title_caps slds-m-bottom_x-small">Who is free at a specific time?</div>
+                <div class="slds-grid slds-wrap slds-grid_vertical-align-end slds-gutters_x-small">
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_3-of-12">
+                        <lightning-input type="date" label="Date" value={checkDate} onchange={handleCheckDate}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_2-of-12">
+                        <lightning-input type="time" label="From" value={checkFrom} onchange={handleCheckFrom}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_2-of-12">
+                        <lightning-input type="time" label="To" value={checkTo} onchange={handleCheckTo}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-grow-none">
+                        <lightning-button variant="brand" label="Check" onclick={runCheck}></lightning-button>
+                        <lightning-button class="slds-m-left_x-small" label="Clear" onclick={clearCheck}></lightning-button>
+                    </div>
+                </div>
+            </div>
+
+            <template lwc:if={error}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">{error}</div>
+            </template>
+
+            <template lwc:if={loading}>
+                <lightning-spinner alternative-text="Loading availability" size="small"></lightning-spinner>
+            </template>
+
+            <template lwc:if={view}>
+                <template lwc:if={view.hasCheck}>
+                    <div class="slds-m-bottom_small">
+                        <span class="slds-text-title_bold">{view.checkLabel}: </span>
+                        <span class="slds-badge slds-theme_success">{view.freeCount} free</span>
+                        <span class="slds-badge slds-theme_error">{view.busyCount} busy</span>
+                        <template lwc:if={view.overtimeIfBookedCount}>
+                            <span class="slds-badge slds-theme_warning">{view.overtimeIfBookedCount} free but would go into overtime</span>
+                        </template>
+                    </div>
+                </template>
+
+                <template lwc:if={view.hasRows}>
+                    <div class="table-wrap">
+                        <table class="slds-table slds-table_bordered slds-table_col-bordered slds-table_fixed-layout">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th class="name-col" scope="col">Caregiver</th>
+                                    <template for:each={view.days} for:item="day">
+                                        <th key={day.key} class={day.headerClass} scope="col">{day.label}</th>
+                                    </template>
+                                    <th class="hrs-col" scope="col">Week hrs</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={view.rows} for:item="row">
+                                    <tr key={row.resourceId}>
+                                        <td class="name-col">
+                                            <div class="slds-truncate" title={row.name}>{row.name}</div>
+                                            <template lwc:if={row.showCheck}>
+                                                <span class={row.badgeClass} title={row.checkDetail}>{row.badgeText}</span>
+                                                <template lwc:if={row.showWarning}>
+                                                    <div class="warn-note">{row.checkDetail}</div>
+                                                </template>
+                                            </template>
+                                        </td>
+                                        <template for:each={row.cells} for:item="cell">
+                                            <td key={cell.dayKey} class={cell.cssClass}>
+                                                <template for:each={cell.slots} for:item="slot">
+                                                    <div key={slot.appointmentId} class={slot.cssClass}>
+                                                        <a href="#" data-id={slot.appointmentId} title={slot.title}
+                                                            onclick={openVisit}>{slot.label}</a>
+                                                    </div>
+                                                </template>
+                                                <template lwc:if={cell.isEmpty}>
+                                                    <span class="slds-text-color_weak">—</span>
+                                                </template>
+                                            </td>
+                                        </template>
+                                        <td class={row.hoursClass}>{row.weekHours}<span class="hrs-note">{row.hoursNote}</span></td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                        Times are booked visits (click one to open it). — means nothing booked that day.
+                        Week hours turn amber near and red over the overtime limit of {view.overtimeLimit} hrs.
+                        A caregiver needs {view.gapMinutes} minutes between visits for check-out and travel,
+                        so a time right after (or right before) a visit shows as Busy.
+                    </p>
+                </template>
+                <template lwc:else>
+                    <p class="slds-text-color_weak">No active caregivers are members of this territory for this week.</p>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

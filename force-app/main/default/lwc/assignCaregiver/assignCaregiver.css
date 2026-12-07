@@ -1,0 +1,18 @@
+.col-name {
+    width: 34%;
+}
+.col-hours {
+    width: 24%;
+}
+.col-status {
+    white-space: normal;
+}
+.note {
+    font-size: 0.75rem;
+    color: #444;
+    margin-top: 0.25rem;
+    white-space: normal;
+}
+.row-disabled {
+    opacity: 0.6;
+}

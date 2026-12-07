@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Overtime_Flag__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Set automatically when this booking takes the caregiver over the daily or weekly overtime threshold. REQ 11.</description>
+    <label>Overtime Flag</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>
