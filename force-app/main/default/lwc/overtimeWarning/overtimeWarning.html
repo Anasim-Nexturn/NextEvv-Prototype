@@ -1,0 +1,18 @@
+<template>
+    <template lwc:if={show}>
+        <div class="slds-scoped-notification slds-media slds-media_center slds-theme_warning" role="status">
+            <div class="slds-media__figure">
+                <lightning-icon icon-name="utility:warning" size="small" alternative-text="Warning"></lightning-icon>
+            </div>
+            <div class="slds-media__body">
+                <p class="slds-text-title_bold">Overtime warning</p>
+                <p>{message}</p>
+                <p class="slds-text-body_small">This is a warning only. The visit is booked; check with the caregiver's supervisor if overtime is acceptable.</p>
+            </div>
+            <div class="slds-media__figure slds-media__figure_reverse">
+                <lightning-button-icon icon-name="utility:refresh" variant="bare" alternative-text="Refresh"
+                    title="Refresh" onclick={refresh}></lightning-button-icon>
+            </div>
+        </div>
+    </template>
+</template>

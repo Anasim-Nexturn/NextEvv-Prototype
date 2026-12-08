@@ -12,3 +12,114 @@ package.xml
 **/__tests__/**
 
 node_modules/
+
+# ---- Old org -> new org migration: items the new org can't take ----
+# Salesforce built-in apps (not ours to deploy)
+**/applications/standard__*
+# Person Account standard fields: new org has Person Accounts off
+**/objects/Account/fields/Person*
+# Standard field that doesn't exist in the new org
+**/objects/ServiceAppointment/fields/ServiceDocumentTemplate.field-meta.xml
+# Experience Cloud default actions
+**/quickActions/GuestCommunityCase.quickAction-meta.xml
+**/quickActions/NewCommunityCase.quickAction-meta.xml
+# Salesforce internal permission set
+**/permissionsets/sfdcInternalInt__*
+# Case/Opportunity sharing clashes with the new org's Private Account sharing
+**/objects/Case
+**/objects/Opportunity
+# Billing flows that need billing features not set up in the new org (revisit later)
+**/flows/Create_Billable_Product_Details_Flow.flow-meta.xml
+**/flows/Create_Billable_Product_Details_POC.flow-meta.xml
+**/flows/Order_To_Billing_Schedule_Flow.flow-meta.xml
+
+# ---- Skip the franchise model (Homewatch franchise portal) logic ----
+# Fields like Franchise__c stay so layouts and permission sets still deploy;
+# only the franchise code, screens and access are skipped.
+**/classes/Franchise*
+**/classes/Homewatch*
+**/triggers/Franchise*
+**/triggers/Homewatch*
+**/lwc/homewatch*
+**/flexipages/Homewatch*
+**/tabs/Homewatch*
+**/applications/Homewatch*
+**/permissionsets/Homewatch_*
+
+# ---- Skip the EVV engine (already built separately in the new org) ----
+# Apex and triggers
+**/classes/Evv*
+**/classes/EVV*
+**/triggers/Evv*
+**/triggers/EVV*
+# Screens
+**/lwc/evv*
+**/flexipages/EVV*
+**/tabs/EVV*
+**/tabs/Visit_Claim__c*
+**/applications/NextVisit_EVV*
+**/quickActions/CareServiceVisit.Submit_for_EVV*
+**/flows/EVV*
+# Objects, rules and settings
+**/objects/EVV_*
+**/objects/Evv_*
+**/objects/Custom_Rule__c
+**/objects/Rule_Override__c
+**/objects/Submission_Attempt__c
+**/objects/Validation_Finding__c
+**/objects/Visit_Correction__c
+**/objects/Visit_Claim__c
+**/objects/Visit_EVV_Summary__c
+**/objects/Claim_Request__e
+**/objects/CareServiceVisit/fields/EVV_*
+**/customMetadata/EVV_*
+**/layouts/EVV_*
+**/layouts/Custom_Rule__c-*
+**/layouts/Rule_Override__c-*
+**/layouts/Submission_Attempt__c-*
+**/layouts/Validation_Finding__c-*
+**/layouts/Visit_Correction__c-*
+**/layouts/Visit_Claim__c-*
+**/layouts/Visit_EVV_Summary__c-*
+# Access
+**/permissionsets/EVV_*
+**/permissionsets/NextVisit_EVV*
+**/customPermissions/EVV_*
+
+# ---- Round 3: items the new org can't take ----
+# Sharing rules for Salesforce-internal or skipped (EVV/franchise) objects
+**/sharingRules/ActiveScratchOrg*
+**/sharingRules/ScratchOrgInfo*
+**/sharingRules/OrgSnapshot*
+**/sharingRules/EVV_*
+**/sharingRules/Visit_Claim__c*
+**/sharingRules/Visit_EVV_Summary__c*
+# Franchise sharing rules (use Franchise_Managed__c)
+**/sharingRules/AppointmentInvitation*
+**/sharingRules/Assessment*
+**/sharingRules/PersonEducation*
+**/sharingRules/PersonEmployment*
+**/sharingRules/Waitlist*
+# CareServiceVisit screens built around the EVV engine (new org keeps its own)
+**/layouts/CareServiceVisit-*
+**/objects/CareServiceVisit/listViews/All_CareServiceVisits*
+**/flexipages/Care_Service_Visit_Record_Page1*
+# Franchise and community roles
+**/roles/Franchise_*
+**/roles/Homewatch*
+**/roles/*CustomerPersonAccount*
+# Queues whose member user doesn't exist in the new org
+**/queues/HLS_UM_*
+# Standard layouts with related lists the new org doesn't have
+**/layouts/BillingScheduleGroup-*
+**/layouts/Case-*
+**/layouts/Shipment-*
+**/layouts/WorkOrderLineItem-*
+# Standard document-template fields not in the new org
+**/objects/*/fields/*DocumentTemplate.field-meta.xml
+# Salesforce-managed permission set groups
+**/permissionsetgroups/force__*
+# CareServiceVisit belongs to the EVV engine in the new org: leave the new org's version untouched
+**/objects/CareServiceVisit
+# Health Cloud sample trigger (provider roster files) with no test: not part of our work
+**/triggers/RosterEntitiesCreationTrigger*

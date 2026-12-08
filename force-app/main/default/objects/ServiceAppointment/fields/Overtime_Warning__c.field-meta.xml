@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Overtime_Warning__c</fullName>
+    <description>Set automatically when this visit takes the caregiver over the weekly or daily overtime limit. A warning only; the visit is not blocked. REQ 11.</description>
+    <externalId>false</externalId>
+    <label>Overtime Warning</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

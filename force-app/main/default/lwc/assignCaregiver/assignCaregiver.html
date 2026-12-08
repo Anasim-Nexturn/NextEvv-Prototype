@@ -1,0 +1,88 @@
+<template>
+    <lightning-quick-action-panel header="Assign Caregiver">
+        <template lwc:if={loading}>
+            <lightning-spinner alternative-text="Loading caregivers" size="small"></lightning-spinner>
+        </template>
+
+        <template lwc:if={error}>
+            <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">{error}</div>
+        </template>
+
+        <template lwc:if={context}>
+            <template lwc:if={context.problem}>
+                <p class="slds-text-color_weak">{context.problem}</p>
+            </template>
+            <template lwc:else>
+                <p class="slds-m-bottom_small">
+                    <span class="slds-text-title_bold">{context.appointmentNumber}</span>
+                    · {context.whenLabel} ({context.visitHours} hrs) · {context.territoryName}
+                </p>
+
+                <!-- Step 2: overtime warning before saving -->
+                <template lwc:if={confirming}>
+                    <div class="slds-scoped-notification slds-media slds-theme_warning" role="alert">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:warning" size="small" alternative-text="Warning"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <p class="slds-text-heading_small slds-m-bottom_x-small">Weekly limit reached</p>
+                            <p>{selected.note}</p>
+                            <p class="slds-m-top_small">This is a warning, not a block. Do you want to assign {selected.name} anyway?
+                                The visit will be marked as overtime.</p>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Step 1: pick a caregiver -->
+                <template lwc:else>
+                    <template lwc:if={hasCandidates}>
+                        <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_fixed-layout">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th class="col-name" scope="col">Caregiver</th>
+                                    <th class="col-hours" scope="col">Hours this week (now → after)</th>
+                                    <th scope="col">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={candidates} for:item="c">
+                                    <tr key={c.resourceId} class={c.rowClass}>
+                                        <td class="col-name">
+                                            <label class="slds-radio">
+                                                <input type="radio" name="caregiver" value={c.resourceId}
+                                                    checked={c.checked} disabled={c.disabled} onchange={handleSelect} />
+                                                <span class="slds-radio_faux"></span>
+                                                <span class="slds-form-element__label">{c.name}</span>
+                                            </label>
+                                        </td>
+                                        <td class="col-hours">{c.hoursText} / {context.weeklyLimit}</td>
+                                        <td class="col-status">
+                                            <span class={c.badgeClass}>{c.badgeText}</span>
+                                            <div class="note">{c.note}</div>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                        <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                            Caregivers need {context.gapMinutes} minutes between visits. Weekly limit: {context.weeklyLimit} hrs.
+                        </p>
+                    </template>
+                </template>
+            </template>
+        </template>
+
+        <div slot="footer">
+            <template lwc:if={confirming}>
+                <lightning-button label="Back" onclick={handleBack}></lightning-button>
+                <lightning-button class="slds-m-left_x-small" variant="brand" label="Assign anyway"
+                    disabled={saving} onclick={handleAssignAnyway}></lightning-button>
+            </template>
+            <template lwc:else>
+                <lightning-button label="Cancel" onclick={close}></lightning-button>
+                <lightning-button class="slds-m-left_x-small" variant="brand" label={assignLabel}
+                    disabled={assignDisabled} onclick={handleAssign}></lightning-button>
+            </template>
+        </div>
+    </lightning-quick-action-panel>
+</template>
