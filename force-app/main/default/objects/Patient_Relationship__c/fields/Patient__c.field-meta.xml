@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Patient__c</fullName>
+    <label>Patient</label>
+    <type>Lookup</type>
+    <referenceTo>Account</referenceTo>
+    <relationshipName>Patient_Relationships</relationshipName>
+    <relationshipLabel>Family &amp; Contacts</relationshipLabel>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <required>false</required>
+    <description>The patient (Person Account) this relationship belongs to. Restricted to Person Accounts by a lookup filter.</description>
+    <inlineHelpText>Select the patient. Only Person Accounts can be chosen.</inlineHelpText>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>Patient must be a Person Account.</errorMessage>
+        <filterItems>
+            <field>Account.IsPersonAccount</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <trackTrending>false</trackTrending>
+</CustomField>

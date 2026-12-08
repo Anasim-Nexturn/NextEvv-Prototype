@@ -13,6 +13,5 @@
 - The org uses the Home Health app.
 - Patients are created as Person Accounts.
 - A Person Account cannot be selected in a Contact's Account Name field.
-- Family members are linked to the patient through Related Contacts (AccountContactRelation).
-- "Contacts to Multiple Accounts" is already enabled in the org.
+- Family relationships use the custom junction object Patient_Relationship__c (Patient__c → Person Account, Contact__c → Contact, Roles__c, Relationship__c, Active__c) because AccountContactRelation is not available in hcorg. Access is granted by permission set HC_Family_Relationships.
 - Operating Hours need Time Slots for each working day.

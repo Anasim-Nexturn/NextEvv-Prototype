@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact__c</fullName>
+    <label>Contact</label>
+    <type>Lookup</type>
+    <referenceTo>Contact</referenceTo>
+    <relationshipName>Patient_Relationships</relationshipName>
+    <relationshipLabel>Patients</relationshipLabel>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <required>false</required>
+    <description>The contact (family member, caregiver or other person) related to the patient.</description>
+    <inlineHelpText>Select the contact who is related to the patient, for example a family member.</inlineHelpText>
+    <trackTrending>false</trackTrending>
+</CustomField>
