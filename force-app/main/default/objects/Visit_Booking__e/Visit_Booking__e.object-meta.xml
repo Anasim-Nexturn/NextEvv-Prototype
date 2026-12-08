@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>A request, made from the Homewatch Portal, to book a home visit. Processed in the background as the Automated Process user.</description>
+    <eventType>HighVolume</eventType>
+    <label>Visit Booking</label>
+    <pluralLabel>Visit Bookings</pluralLabel>
+    <publishBehavior>PublishAfterCommit</publishBehavior>
+</CustomObject>

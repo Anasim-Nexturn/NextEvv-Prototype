@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionSubtype>ScreenAction</actionSubtype>
+    <description>Assign a caregiver with a weekly-hours overview and an overtime warning (REQ 5, REQ 11).</description>
+    <label>Assign Caregiver</label>
+    <lightningWebComponent>assignCaregiver</lightningWebComponent>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>LightningWebComponent</type>
+</QuickAction>
