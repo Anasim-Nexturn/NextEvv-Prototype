@@ -104,8 +104,10 @@
     </actionOverrides>
     <actionOverrides>
         <actionName>View</actionName>
+        <content>Care_Resource_Record_Page</content>
         <formFactor>Large</formFactor>
-        <type>Default</type>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
     </actionOverrides>
     <actionOverrides>
         <actionName>View</actionName>
