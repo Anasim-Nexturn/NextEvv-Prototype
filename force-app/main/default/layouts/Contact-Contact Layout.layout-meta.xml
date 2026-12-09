@@ -218,6 +218,14 @@
         </relatedContentItems>
     </relatedContent>
     <relatedLists>
+        <fields>NAME</fields>
+        <fields>Patient__c</fields>
+        <fields>Relationship__c</fields>
+        <fields>Roles__c</fields>
+        <fields>Active__c</fields>
+        <relatedList>Patient_Relationship__c.Contact__c</relatedList>
+    </relatedLists>
+    <relatedLists>
         <fields>TASK.SUBJECT</fields>
         <fields>TASK.WHAT_NAME</fields>
         <fields>ACTIVITY.TASK</fields>

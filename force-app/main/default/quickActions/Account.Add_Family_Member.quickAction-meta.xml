@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Adds a family member (Contact + Patient Relationship) to the patient in one step.</description>
+    <flowDefinition>Add_Family_Member</flowDefinition>
+    <label>Add Family Member</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

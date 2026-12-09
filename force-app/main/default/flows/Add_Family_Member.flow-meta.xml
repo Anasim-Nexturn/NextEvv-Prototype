@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <description>HWCG step 1 (#28): adds a family member to a patient in one step. Creates the Contact and the Patient Relationship together; if the relationship is rejected (for example a second Responsible Party) nothing is saved.</description>
+    <dynamicChoiceSets>
+        <name>RelationshipChoices</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+        <object xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+        <picklistField>Relationship__c</picklistField>
+        <picklistObject>Patient_Relationship__c</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>RoleChoices</name>
+        <dataType>Multipicklist</dataType>
+        <displayField xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+        <object xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+        <picklistField>Roles__c</picklistField>
+        <picklistObject>Patient_Relationship__c</picklistObject>
+    </dynamicChoiceSets>
+    <environments>Default</environments>
+    <formulas>
+        <description>Strips the technical prefix and suffix from the fault message so the user only sees the rule text.</description>
+        <name>FriendlyError</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  CONTAINS({!$Flow.FaultMessage}, &quot;_EXCEPTION: &quot;),
+  TRIM(
+    LEFT(
+      MID({!$Flow.FaultMessage}, FIND(&quot;_EXCEPTION: &quot;, {!$Flow.FaultMessage}) + 12, 1000),
+      IF(
+        FIND(&quot;. You can look up&quot;, MID({!$Flow.FaultMessage}, FIND(&quot;_EXCEPTION: &quot;, {!$Flow.FaultMessage}) + 12, 1000)) &gt; 0,
+        FIND(&quot;. You can look up&quot;, MID({!$Flow.FaultMessage}, FIND(&quot;_EXCEPTION: &quot;, {!$Flow.FaultMessage}) + 12, 1000)),
+        1000
+      )
+    )
+  ),
+  {!$Flow.FaultMessage}
+)</expression>
+    </formulas>
+    <interviewLabel>Add Family Member {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Add Family Member</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>Create_Contact</name>
+        <label>Create Contact</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignRecordIdToReference>NewContactId</assignRecordIdToReference>
+        <connector>
+            <targetReference>Create_Relationship</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>FirstName</field>
+            <value>
+                <elementReference>First_Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>LastName</field>
+            <value>
+                <elementReference>Last_Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Phone</field>
+            <value>
+                <elementReference>Phone</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Email</field>
+            <value>
+                <elementReference>Email</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Contact</object>
+        <storeOutputAutomatically>false</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Relationship</name>
+        <label>Create Patient Relationship</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <faultConnector>
+            <targetReference>Roll_Back</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Active__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Contact__c</field>
+            <value>
+                <elementReference>NewContactId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Patient__c</field>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Relationship__c</field>
+            <value>
+                <elementReference>Relationship</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Roles__c</field>
+            <value>
+                <elementReference>Roles</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Patient_Relationship__c</object>
+        <storeOutputAutomatically>false</storeOutputAutomatically>
+    </recordCreates>
+    <recordRollbacks>
+        <name>Roll_Back</name>
+        <label>Undo Contact</label>
+        <locationX>440</locationX>
+        <locationY>458</locationY>
+        <connector>
+            <targetReference>Error_Screen</targetReference>
+        </connector>
+    </recordRollbacks>
+    <screens>
+        <name>Family_Member_Details</name>
+        <label>Family Member Details</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Create_Contact</targetReference>
+        </connector>
+        <fields>
+            <name>Intro</name>
+            <fieldText>&lt;p&gt;Add a relative or other contact for this patient. The contact and the relationship are saved together.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>First_Name</name>
+            <dataType>String</dataType>
+            <fieldText>First Name</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>false</isRequired>
+        </fields>
+        <fields>
+            <name>Last_Name</name>
+            <dataType>String</dataType>
+            <fieldText>Last Name</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Phone</name>
+            <dataType>String</dataType>
+            <fieldText>Phone</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>false</isRequired>
+        </fields>
+        <fields>
+            <name>Email</name>
+            <dataType>String</dataType>
+            <fieldText>Email</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>false</isRequired>
+            <validationRule>
+                <errorMessage>&lt;p&gt;Enter a valid email address.&lt;/p&gt;</errorMessage>
+                <formulaExpression>ISBLANK({!Email}) || REGEX({!Email}, &quot;[^@\\s]+@[^@\\s]+\\.[^@\\s]+&quot;)</formulaExpression>
+            </validationRule>
+        </fields>
+        <fields>
+            <name>Relationship</name>
+            <choiceReferences>RelationshipChoices</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Relationship to Patient</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <helpText>&lt;p&gt;How this person is related to the patient. Daughter means this person is the patient&apos;s daughter.&lt;/p&gt;</helpText>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Roles</name>
+            <choiceReferences>RoleChoices</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Roles</fieldText>
+            <fieldType>MultiSelectCheckboxes</fieldType>
+            <helpText>&lt;p&gt;A patient can have only one active Responsible Party.&lt;/p&gt;</helpText>
+            <isRequired>false</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Error_Screen</name>
+        <label>Could Not Add Family Member</label>
+        <locationX>440</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Error_Message</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;The family member was not added.&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!FriendlyError}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Family_Member_Details</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>NewContactId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

@@ -64,6 +64,50 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentInstanceProperties>
+                    <name>showPatientCard</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>statusColor1</name>
+                    <value>#706e6b</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>statusColor10</name>
+                    <value>#FFFFFF</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>statusColor2</name>
+                    <value>#7d0062</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>statusColor3</name>
+                    <value>#0176d3</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>statusColor4</name>
+                    <value>#7526e3</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>statusColor5</name>
+                    <value>#ba0517</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>statusColor6</name>
+                    <value>#2e844a</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>statusColor7</name>
+                    <value>#54698d</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>statusColor8</name>
+                    <value>#0b7d75</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>statusColor9</name>
+                    <value>#FFFFFF</value>
+                </componentInstanceProperties>
                 <componentName>healthcloud:homeHealthPatientVisitTab</componentName>
                 <identifier>healthcloud_homeHealthPatientVisitTab</identifier>
             </componentInstance>
@@ -178,6 +222,66 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Account.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>AccountTeamMembers</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-39cbac85-5a53-4e6c-b478-db7204bebf36</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Account.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>Patient_Relationships__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>25</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>familyMembersRelatedList</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>familyMembersTabContent</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
                     <name>active</name>
                     <value>true</value>
                 </componentInstanceProperties>
@@ -191,6 +295,20 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
                 <identifier>detailTab</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>familyMembersTabContent</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Family Members</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>familyMembersTab</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -319,6 +437,20 @@
                 <identifier>flexipage_tab6</identifier>
             </componentInstance>
         </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-39cbac85-5a53-4e6c-b478-db7204bebf36</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Care Team</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab7</identifier>
+            </componentInstance>
+        </itemInstances>
         <mode>Replace</mode>
         <name>main_tabs</name>
         <type>Facet</type>
@@ -326,6 +458,10 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Tabs</value>
+                </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>tabs</name>
                     <value>main_tabs</value>
