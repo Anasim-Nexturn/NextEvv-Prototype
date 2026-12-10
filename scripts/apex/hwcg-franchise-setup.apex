@@ -95,6 +95,7 @@ void upsertTerritory(String name, String altName, Id hoursId, Account office) {
     st.PostalCode = office.BillingPostalCode;
     st.CountryCode = 'US';
     st.Description = 'Service territory for ' + office.Name;
+    st.Office__c = office.Id;   // shows the office's caregivers on the office page
     upsert st;
 }
 
